@@ -450,7 +450,7 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .pcard-opt[aria-pressed='true'] { background: var(--teal-tint); border-color: #9CCFD3; color: var(--teal-text); }
 .pcard-opt-block { display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .pcard-buy { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-.pcard-price .price-big { font-size: 26px; color: #2E7D32; }
+.pcard-price .price-big { font-size: 26px; color: #2F7D31; }
 .pcard-price .price-big s { color: var(--muted); font-size: 16px; }
 .pcard-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .avail-tag { font-size: 14px; font-weight: 600; color: var(--teal-text); border: 1px solid #9CCFD3; border-radius: 6px; padding: 3px 10px; }
