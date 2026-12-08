@@ -17,7 +17,7 @@
 
 :root {
   --teal: #007A82; --teal-text: #006E75; --teal-dark: #004E53; --brand-teal: #008E97;
-  --orange: #D89616; --ink: #1C1C1C; --muted: #4A4A4A; --border: #DADADA; --rule: #E5E5E5; --field: #BDBDBD;
+  --orange: #D89616; --orange-fill: #E4B65C; --orange-fill-hover: #DEA639; --ink: #1C1C1C; --muted: #4A4A4A; --border: #DADADA; --rule: #E5E5E5; --field: #BDBDBD;
   --surface: #F5F5F3; --teal-tint: #E6F4F5; --orange-tint: #FBF1DE; --footer: #1E2B2C; --footer-text: #E8E8E8;
   --head: 'Oswald', 'Oswald Fallback', 'Arial Narrow', sans-serif;
   --body: 'Source Sans 3', 'Source Sans Fallback', system-ui, sans-serif;
@@ -69,14 +69,14 @@ main { min-height: 50vh; }
 .btn-lg { min-height: 52px; padding: 0 26px; }
 .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
 .btn-teal:hover { background: var(--teal-dark); color: #fff; }
-.btn-orange { background: var(--orange); border-color: var(--orange); color: #fff; }
-.btn-orange:hover { background: #c4870f; color: #fff; }
+.btn-orange { background: var(--orange-fill); border-color: var(--orange-fill); color: var(--ink); }
+.btn-orange:hover { background: var(--orange-fill-hover); border-color: var(--orange-fill-hover); color: var(--ink); }
 .btn-outline { border-width: 2px; }
 .btn-block { width: 100%; }
 .btn[disabled], .btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
 .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #fff; color: var(--ink); line-height: 1.5; }
-.badge-orange { background: var(--orange); color: #fff; border-radius: 999px; }
-.pill { display: inline-block; font-size: 13px; font-weight: 700; background: var(--orange); color: #fff; padding: 2px 8px; border-radius: 999px; }
+.badge-orange { background: var(--orange-fill); color: var(--ink); border-radius: 999px; }
+.pill { display: inline-block; font-size: 13px; font-weight: 700; background: var(--orange-fill); color: var(--ink); padding: 2px 8px; border-radius: 999px; }
 
 /* language banner */
 /* fixed to the bottom so it never pushes the page down (no layout shift while the country lookup runs) */
@@ -101,7 +101,7 @@ main { min-height: 50vh; }
   cursor: pointer; color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; padding: 0 8px; border-radius: 6px; }
 .icon-btn:hover { background: var(--surface); color: var(--ink); }
 .tools { display: flex; align-items: center; gap: 2px; }
-.cart-count { background: var(--orange); color: #fff; border-radius: 999px; min-width: 22px; height: 22px; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; font-weight: 700; }
+.cart-count { background: var(--orange-fill); color: var(--ink); border-radius: 999px; min-width: 22px; height: 22px; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; font-weight: 700; }
 .cart-count:empty, .cart-count[data-count='0'] { display: none; }
 .menu-btn { display: none; }
 .suggest { position: absolute; top: 48px; left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 12px 30px rgba(0,0,0,.12); list-style: none; margin: 0; padding: 6px; z-index: 30; }
