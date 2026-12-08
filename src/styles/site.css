@@ -476,3 +476,5 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .pcard-row { align-items: flex-start; }
 .pcard-price .price-big { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
 .pcard-price .price-big s { margin-left: 0; }
+/* Filter panel starts level with the first row of cards (below the count + sort bar) */
+@media (min-width: 861px) { .shop-layout > div:first-child { padding-top: 68px; } }
