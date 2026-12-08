@@ -437,7 +437,7 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
 .pcard { display: flex; flex-direction: column; background: #fff; border: 1px solid #D5E9EB; border-radius: 14px; padding: 14px; min-width: 0; }
 .pcard-cover { position: relative; display: flex; align-items: center; justify-content: center; background: var(--teal-tint); border-radius: 10px; padding: 18px; min-height: 276px; }
-.pcard-cover img { height: 240px; width: auto; max-width: 100%; object-fit: contain; border-radius: 2px; box-shadow: 0 6px 16px rgba(0,0,0,.16); }
+.pcard-cover img { width: auto; height: auto; max-height: 240px; max-width: 100%; border-radius: 2px; box-shadow: 0 6px 16px rgba(0,0,0,.16); }
 .pcard-cover .badge { position: absolute; top: 10px; right: 10px; }
 .pcard-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 4px 2px; flex: 1; }
 .pcard-author { align-self: flex-start; background: var(--teal-tint); color: var(--teal-text); font-size: 14px; font-weight: 600; padding: 3px 12px; border-radius: 999px; }
@@ -484,8 +484,8 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .set-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .set-buy-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; }
 .set-price .price-big { color: var(--teal-text); font-size: 28px; }
-.set-save { font-size: 15px; color: var(--muted); text-align: right; }
-@media (max-width: 720px) { .set-buy, .set-buy-row { align-items: stretch; justify-content: flex-start; } .set-buy-row .btn { flex: 1 1 100%; } .set-save { text-align: left; } }
+.set-save { align-self: flex-end; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--orange-fill); padding: 4px 12px; border-radius: 999px; text-align: right; }
+@media (max-width: 720px) { .set-buy, .set-buy-row { align-items: stretch; justify-content: flex-start; } .set-buy-row .btn { flex: 1 1 100%; } .set-save { align-self: flex-start; text-align: left; } }
 /* book cards: the divider sits right under the specs; any spare height stays below the delivery line */
 .pcard-opt-block { flex: 0 0 auto; }
 
@@ -494,3 +494,5 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .pshelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1100px) and (min-width: 721px) { .pshelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pshelf > :nth-child(n+4) { display: none; } }
 @media (max-width: 720px) { .pshelf { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .pshelf > * { scroll-snap-align: start; } }
+/* book cards: the specs line always takes two rows, so the divider sits at the same height on every card (client, 8 Dec 2026) */
+.pcard-specs { line-height: 1.5; min-height: calc(3em + 2px); align-content: flex-start; }
