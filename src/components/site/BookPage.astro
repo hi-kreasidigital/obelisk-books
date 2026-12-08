@@ -5,7 +5,7 @@ import Img from './Img.astro';
 import Price from './Price.astro';
 import Tpl from './Tpl.astro';
 import Save from './Save.astro';
-import ProductCard from './ProductCard.astro';
+import ShopCard from './ShopCard.astro';
 import PostCard from './PostCard.astro';
 import {
   absolute, alternates, authorNames, availabilityUrl, bookUrl, card, clip, collectionBooks, collectionSets, date, ebookFormat, ebookUrl, getSite,
@@ -249,7 +249,7 @@ const coverAlt = t('alt.cover', { title: tr.title, author });
   {related.length > 0 && (
     <section class="wrap" style="padding-bottom:48px" aria-labelledby="h-rel">
       <h2 class="h2" id="h-rel" style="font-size:28px;margin-bottom:20px">{t('product.related')}</h2>
-      <div class="grid">{related.map((c) => <ProductCard c={c!} lang={L} t={t} />)}</div>
+      <div class="pgrid">{related.map((c) => <ShopCard c={c!} lang={L} t={t} />)}</div>
     </section>
   )}
   {relArticles.length > 0 && (

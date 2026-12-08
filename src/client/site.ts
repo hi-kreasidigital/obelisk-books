@@ -130,6 +130,15 @@ function showToast(title: string, label: string) {
   row.append(go, cont); toast.append(h, p, row); toast.hidden = false;
   clearTimeout(toastTimer); toastTimer = window.setTimeout(() => (toast.hidden = true), 7000);
 }
+// Print-format switch on book cards (any page): show the block of the chosen format (specs, price, add button).
+document.addEventListener('click', (e) => {
+  const pick = (e.target as Element).closest<HTMLButtonElement>('[data-pick]');
+  if (!pick) return;
+  const card = pick.closest<HTMLElement>('[data-card]');
+  if (!card) return;
+  card.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b === pick)));
+  card.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => (b.hidden = b.dataset.opt !== pick.dataset.pick));
+});
 document.addEventListener('click', (e) => {
   const btn = (e.target as Element).closest<HTMLButtonElement>('[data-add]');
   if (!btn) return;

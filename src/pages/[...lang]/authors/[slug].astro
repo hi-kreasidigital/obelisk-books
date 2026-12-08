@@ -1,7 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import Img from '../../../components/site/Img.astro';
-import ProductCard from '../../../components/site/ProductCard.astro';
+import ShopCard from '../../../components/site/ShopCard.astro';
 import PostCard from '../../../components/site/PostCard.astro';
 import { absolute, alternates, articlesIn, authorsIn, booksIn, clip, entityPaths, getSite, href, listingCards, paragraphs, topicOf, translator } from '../../../lib/site/site';
 export const getStaticPaths = () => entityPaths(authorsIn);
@@ -42,7 +42,7 @@ const jsonld = [{
   {cards.length > 0 && (
     <section class="wrap" style="padding-bottom:48px" aria-labelledby="h-books">
       <h2 class="h2" id="h-books" style="font-size:28px;margin-bottom:20px">{t('author.books', { author: a.name })}</h2>
-      <div class="grid">{cards.map((c, i) => <ProductCard c={c} lang={L} t={t} priority={i < 2} />)}</div>
+      <div class="pgrid">{cards.map((c, i) => <ShopCard c={c} lang={L} t={t} priority={i < 2} />)}</div>
     </section>
   )}
   {posts.length > 0 && (

@@ -488,3 +488,9 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 @media (max-width: 720px) { .set-buy, .set-buy-row { align-items: stretch; justify-content: flex-start; } .set-buy-row .btn { flex: 1 1 100%; } .set-save { text-align: left; } }
 /* book cards: the divider sits right under the specs; any spare height stays below the delivery line */
 .pcard-opt-block { flex: 0 0 auto; }
+
+/* book cards outside the shop (homepage shelves, You may also like, author pages, article sidebar) — client, 8 Dec 2026 */
+.pgrid-1 { grid-template-columns: 1fr; }
+.pshelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) and (min-width: 721px) { .pshelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pshelf > :nth-child(n+4) { display: none; } }
+@media (max-width: 720px) { .pshelf { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .pshelf > * { scroll-snap-align: start; } }

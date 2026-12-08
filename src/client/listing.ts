@@ -60,14 +60,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-listing]')) {
       more.setAttribute('aria-expanded', String(open));
     }
   });
-  // Print-format switch on cards: show the block of the chosen format (specs, price, add button).
-  grid.addEventListener('click', (e) => {
-    const pick = (e.target as Element).closest<HTMLButtonElement>('[data-pick]');
-    if (!pick) return;
-    const card = pick.closest<HTMLElement>('[data-card]')!;
-    card.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b === pick)));
-    card.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => (b.hidden = b.dataset.opt !== pick.dataset.pick));
-  });
+  // (The print-format switch on cards lives in site.ts, so cards work on every page.)
   const toggle = root.querySelector<HTMLButtonElement>('.filters-toggle');
   toggle?.addEventListener('click', () => { const open = form!.dataset.open !== 'true'; form!.dataset.open = String(open); toggle.setAttribute('aria-expanded', String(open)); });
   apply();

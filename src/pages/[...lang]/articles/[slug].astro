@@ -1,7 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import Img from '../../../components/site/Img.astro';
-import ProductCard from '../../../components/site/ProductCard.astro';
+import ShopCard from '../../../components/site/ShopCard.astro';
 import PostCard from '../../../components/site/PostCard.astro';
 import Tpl from '../../../components/site/Tpl.astro';
 import Newsletter from '../../../components/site/Newsletter.astro';
@@ -67,7 +67,7 @@ const jsonld = [{
       {books.length > 0 && (
         <section aria-labelledby="h-mentioned">
           <h2 id="h-mentioned" style="font-size:20px;margin-bottom:14px">{t('articles.books')}</h2>
-          <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">{books.map((c) => <ProductCard c={c!} lang={L} t={t} sizes="160px" />)}</div>
+          <div class="pgrid pgrid-1">{books.map((c) => <ShopCard c={c!} lang={L} t={t} />)}</div>
         </section>
       )}
       <Newsletter lang={lang} t={t} compact id="nl-side" />

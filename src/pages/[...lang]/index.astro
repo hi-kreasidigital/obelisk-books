@@ -3,7 +3,7 @@ import Save from '../../components/site/Save.astro';
 // Homepage — approved Option A with the revised ebook section (roadmap §1.2)
 import Site from '../../layouts/Site.astro';
 import Img from '../../components/site/Img.astro';
-import ProductCard from '../../components/site/ProductCard.astro';
+import ShopCard from '../../components/site/ShopCard.astro';
 import PostCard from '../../components/site/PostCard.astro';
 import Price from '../../components/site/Price.astro';
 import Newsletter from '../../components/site/Newsletter.astro';
@@ -99,13 +99,13 @@ const uspIcon = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 
   {bestsellers.length > 0 && (
     <section class="wrap section" style="padding-bottom:24px" aria-labelledby="h-best">
       <div class="section-head"><h2 class="h2" id="h-best">{t('home.bestsellers.title')}</h2><a href={href(lang, '/shop')}>{t('btn.view_all')}</a></div>
-      <div class="shelf">{bestsellers.map((c) => <ProductCard c={c} lang={L} t={t} />)}</div>
+      <div class="pgrid pshelf">{bestsellers.slice(0, 4).map((c) => <ShopCard c={c} lang={L} t={t} />)}</div>
     </section>
   )}
   {newReleases.length > 0 && (
     <section class="wrap section" aria-labelledby="h-new">
       <div class="section-head"><h2 class="h2" id="h-new">{t('home.new.title')}</h2><a href={href(lang, '/shop') + '?sort=newest'}>{t('btn.view_all')}</a></div>
-      <div class="shelf">{newReleases.map((c) => <ProductCard c={c} lang={L} t={t} />)}</div>
+      <div class="pgrid pshelf">{newReleases.slice(0, 4).map((c) => <ShopCard c={c} lang={L} t={t} />)}</div>
     </section>
   )}
 
