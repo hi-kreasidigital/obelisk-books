@@ -1,7 +1,6 @@
 // TEMPORARY one-off importer (8 Dec 2026): reads product data from the old Wix store and copies cover images
 // into the `covers` bucket. Called from SQL via pg_net with a one-time token (public.import_token_check, service role only); delete after the import.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import postgres from 'npm:postgres@3';
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json' } });
 const WIX = 'https://www.obeliskbooks.com/product-page/';
@@ -54,19 +53,6 @@ Deno.serve(async (req) => {
     const out = [];
     for (const u of body.urls ?? []) { try { out.push(await page(u)); } catch (e) { out.push({ url: u, error: String(e) }); } }
     return json(out);
-  }
-  if (body.mode === 'sqlfile') {
-    // Runs an import SQL file committed under scripts/wix-import/ in the repo (read with the publish token).
-    const path = String(body.path ?? '');
-    if (!/^scripts\/wix-import\/[a-z0-9_.-]+\.sql$/.test(path)) return json({ error: 'bad_path' }, 400);
-    const r = await fetch(`https://api.github.com/repos/hi-kreasidigital/obelisk-books/contents/${path}?ref=main`, {
-      headers: { Authorization: `Bearer ${Deno.env.get('GITHUB_PUBLISH_TOKEN')}`, Accept: 'application/vnd.github.raw', 'User-Agent': 'obelisk-import' } });
-    if (!r.ok) return json({ error: 'github', status: r.status });
-    const text = await r.text();
-    const db = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1 });
-    try { await db.begin((tx) => tx.unsafe(text)); return json({ ok: true, path, bytes: text.length }); }
-    catch (e) { return json({ ok: false, error: String(e) }); }
-    finally { await db.end(); }
   }
   if (body.mode === 'covers') {
     const out = [];
