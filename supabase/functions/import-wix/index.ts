@@ -1,5 +1,5 @@
 // TEMPORARY one-off importer (8 Dec 2026): reads product data from the old Wix store and copies cover images
-// into the `covers` bucket. Called from SQL via pg_net with a one-time token (public.import_token_check, service role only); delete after the import.
+// into the `covers` bucket; mode `crop` re-cuts author photos (author photos, 8 Dec 2026). Called from SQL via pg_net with a one-time token (public.import_token_check, service role only); delete after the import.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'content-type': 'application/json' } });
@@ -63,6 +63,24 @@ Deno.serve(async (req) => {
         const type = r.headers.get('content-type') ?? 'image/jpeg';
         const { error } = await sb.storage.from(it.bucket ?? 'covers').upload(it.path, buf, { contentType: type, upsert: true });
         out.push({ path: it.path, bytes: buf.length, type, error: error?.message ?? null });
+      } catch (e) { out.push({ path: it.path, error: String(e) }); }
+    }
+    return json(out);
+  }
+  if (body.mode === 'crop') {
+    // Author photos: cut the orange ring Wix baked into the image (box = x, y, side), round on the site surface colour, 400 px.
+    const { Image } = await import('https://deno.land/x/imagescript@1.3.0/mod.ts');
+    const out = [];
+    for (const it of body.items ?? []) {
+      try {
+        const r = await fetch(it.url);
+        const img = await Image.decode(new Uint8Array(await r.arrayBuffer()));
+        const [x, y, side] = it.box;
+        const c = img.crop(x, y, side, side).resize(400, 400).cropCircle(false, 0.01);
+        const bg = new Image(400, 400).fill(0xF5F5F3FF).composite(c, 0, 0);
+        const buf = await bg.encode(1);
+        const { error } = await sb.storage.from('media').upload(it.path, buf, { contentType: 'image/png', upsert: true });
+        out.push({ path: it.path, bytes: buf.length, error: error?.message ?? null });
       } catch (e) { out.push({ path: it.path, error: String(e) }); }
     }
     return json(out);
