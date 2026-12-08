@@ -9,7 +9,7 @@ import ProductCard from './ProductCard.astro';
 import PostCard from './PostCard.astro';
 import {
   absolute, alternates, authorNames, availabilityUrl, bookUrl, card, clip, collectionBooks, collectionSets, date, ebookFormat, ebookUrl, getSite,
-  href, languageName, money, offerExtras, paragraphs, printFormats, productionDays, relatedArticles, relatedBooks, setSavings, translator,
+  href, languageName, money, offerExtras, paragraphs, printFormats, richHtml, productionDays, relatedArticles, relatedBooks, setSavings, translator,
 } from '../../lib/site/site';
 import type { Format } from '../../lib/site/types';
 interface Props { lang: string; id: string; kind: 'print' | 'ebook' }
@@ -40,7 +40,9 @@ const preview = ebook?.preview ?? [];
 const authorLinks = b.authors.map((id) => s.author.get(id)).filter(Boolean).map((a) => ({ a: a!, url: a!.tr[L] ? href(lang, `/authors/${a!.tr[L].slug}`) : null }));
 const firstAuthor = authorLinks[0];
 const cBooks = collection ? collectionBooks(s, collection.id, L) : [];
-const sets = collection ? collectionSets(s, collection.id) : [];
+const allSets = collection ? collectionSets(s, collection.id) : [];
+// On an ebook page lead with the ebook set, on a book page with the print set of the format shown first.
+const sets = [...allSets].sort((x, y) => Number(y.bundleOf === (kind === 'ebook' ? 'ebook' : main.type)) - Number(x.bundleOf === (kind === 'ebook' ? 'ebook' : main.type)));
 const related = relatedBooks(s, b, L).map((x) => card(s, lang, (kind === 'ebook' ? ebookFormat(x) : printFormats(x)[0]) ?? x.formats[0], t)).filter(Boolean);
 const relArticles = relatedArticles(s, b, L);
 const fmtLabel = (f: Format) => t(`format.${f.type}`);
@@ -184,7 +186,7 @@ const coverAlt = t('alt.cover', { title: tr.title, author });
       <h2 id="h-desc">{tr.headingH2 || t('product.description')}</h2>
       {tr.headingH3 && <h3>{tr.headingH3}</h3>}
       <div class="clamp" data-clamp>
-        <div class="clamp-body prose" style="font-size:17px">{descParas.map((p) => <p>{p}</p>)}</div>
+        <div class="clamp-body prose" style="font-size:17px"><Fragment set:html={richHtml(tr.description)} /></div>
         <button type="button" class="btn" hidden data-more={t('btn.show_more')} data-less={t('btn.show_less')} aria-expanded="false">{t('btn.show_more')}</button>
       </div>
     </section>
@@ -216,9 +218,15 @@ const coverAlt = t('alt.cover', { title: tr.title, author });
         <div class="stack">
           <span class="eyebrow" style="font-size:13px">{t('collection.only_here')}</span>
           <b style="font-family:var(--head);font-size:24px;font-weight:500">{colTr.name}</b>
-          <span class="muted">{t('collection.includes', { count: cBooks.length })} · <Save set={sets[0]} lang={L} t={t} key="collection.save" class="" /></span>
+          <span class="muted">{t('collection.includes', { count: cBooks.length })}</span>
         </div>
-        <a class="btn btn-teal btn-lg" href={href(lang, `/collections/${colTr.slug}`)}>{t('collection.cta')}</a>
+        <div class="set-buy">
+          <div class="set-buy-row">
+            <span class="set-price"><Price price={sets[0].price} lang={L} t={t} big approx={false} /></span>
+            <a class="btn btn-teal btn-lg" href={href(lang, `/collections/${colTr.slug}`)}>{t('collection.cta')}</a>
+          </div>
+          <Save set={sets[0]} lang={L} t={t} key="collection.save" class="set-save" />
+        </div>
       </div>
     </div>
   )}

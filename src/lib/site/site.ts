@@ -210,8 +210,29 @@ export function shelf(s: Site, key: string, lang: Lang, t: T, max?: number): Car
 // ---------------------------------------------------------------- misc
 export const stripHtml = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 export const clip = (text: string, n = 155) => (text.length <= n ? text : text.slice(0, text.lastIndexOf(' ', n - 1) > 60 ? text.lastIndexOf(' ', n - 1) : n - 1).trimEnd() + '…');
-/** Plain-text description → paragraphs (blank line or newline separated). */
-export const paragraphs = (text: string | null | undefined) => (text ?? '').split(/\n\s*\n|\r?\n/).map((p) => p.trim()).filter(Boolean);
+const ENT: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
+const decode = (t: string) => t.replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (_, e) => ENT[e]);
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const isHtml = (t: string) => /<\/?(p|br|h[1-6]|ul|ol|li|em|strong|b|i|a|blockquote)\b/i.test(t);
+/** Text → plain paragraphs. Accepts plain text (blank line / newline separated) or HTML from the rich editor (tags removed). */
+export const paragraphs = (text: string | null | undefined) => {
+  const t = text ?? '';
+  if (!isHtml(t)) return t.split(/\n\s*\n|\r?\n/).map((p) => p.trim()).filter(Boolean);
+  return t.split(/<\/(?:p|h[1-6]|li|blockquote)>|<br\s*\/?>/i).map((p) => decode(p.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim()).filter(Boolean);
+};
+/** Text → HTML for display: rich-editor HTML is cleaned (no scripts, event handlers or javascript: links); plain text becomes <p> paragraphs. */
+export const richHtml = (text: string | null | undefined) => {
+  const t = text ?? '';
+  if (!isHtml(t)) return paragraphs(t).map((p) => `<p>${esc(p)}</p>`).join('');
+  return t
+    .replace(/<(script|style|iframe|object|embed|form)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<\/?(script|style|iframe|object|embed|form|input|button)[^>]*>/gi, '')
+    .replace(/\s+on\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"')
+    .replace(/<h[12](\s[^>]*)?>/gi, '<h3>').replace(/<\/h[12]>/gi, '</h3>')
+    .replace(/<a href="(https?:\/\/(?!www\.obeliskbooks\.com)[^"]+)"/g, '<a href="$1" rel="noopener"')
+    .replace(/<p>\s*<\/p>/g, '');
+};
 export const productionDays = (s: Site) => {
   const p = s.settings['fulfilment.production_days']?.default;
   return p ? `${p.min}–${p.max}` : '5–7';
