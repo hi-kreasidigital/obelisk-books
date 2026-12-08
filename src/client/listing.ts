@@ -14,13 +14,14 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-listing]')) {
 
   const selected = (name: string) => [...(form?.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`) ?? [])].map((i) => i.value);
   const apply = () => {
-    const f = { format: selected('format'), cats: selected('cats'), collection: selected('collection'), authors: selected('authors'), avail: selected('avail') };
+    const f = { format: selected('format'), cats: selected('cats'), collection: selected('collection'), authors: selected('authors'), avail: selected('avail'), cover: selected('cover') };
     const match = (c: HTMLElement) => {
       const d = c.dataset;
       if (f.format.length && !f.format.includes(d.format!)) return false;
       if (f.cats.length && !f.cats.some((x) => d.cats!.split(' ').includes(x))) return false;
       if (f.collection.length && !f.collection.includes(d.collection!)) return false;
       if (f.authors.length && !f.authors.some((x) => d.authors!.split(' ').includes(x))) return false;
+      if (f.cover.length && !f.cover.some((x) => (d.covers ?? '').split(' ').includes(x))) return false;
       if (f.avail.length && !f.avail.some((a) => (a === 'sale' ? d.sale === '1' : d.avail === a))) return false;
       return true;
     };
@@ -48,6 +49,25 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-listing]')) {
   root.querySelector('[data-clear]')?.addEventListener('click', () => form?.reset());
   sort.addEventListener('change', apply);
   root.querySelector('[data-more]')?.addEventListener('click', () => { limit += pageSize; apply(); });
+  form?.addEventListener('click', (e) => {
+    const el = e.target as Element;
+    const reset = el.closest('[data-reset]');
+    if (reset) { reset.closest('fieldset')!.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = false)); limit = pageSize; apply(); }
+    const more = el.closest<HTMLButtonElement>('[data-more-chips]');
+    if (more) {
+      const open = more.getAttribute('aria-expanded') !== 'true';
+      more.closest('fieldset')!.querySelectorAll<HTMLElement>('[data-extra]').forEach((x) => (x.hidden = !open));
+      more.setAttribute('aria-expanded', String(open));
+    }
+  });
+  // Print-format switch on cards: show the block of the chosen format (specs, price, add button).
+  grid.addEventListener('click', (e) => {
+    const pick = (e.target as Element).closest<HTMLButtonElement>('[data-pick]');
+    if (!pick) return;
+    const card = pick.closest<HTMLElement>('[data-card]')!;
+    card.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b === pick)));
+    card.querySelectorAll<HTMLElement>('[data-opt]').forEach((b) => (b.hidden = b.dataset.opt !== pick.dataset.pick));
+  });
   const toggle = root.querySelector<HTMLButtonElement>('.filters-toggle');
   toggle?.addEventListener('click', () => { const open = form!.dataset.open !== 'true'; form!.dataset.open = String(open); toggle.setAttribute('aria-expanded', String(open)); });
   apply();

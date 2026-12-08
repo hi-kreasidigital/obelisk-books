@@ -29,5 +29,5 @@ const jsonld = [{
       <a class="chip" href={href(lang, '/collections')}>{t('shop.collections.title')}</a>
     </div>
   </div>
-  <Listing cards={cards} lang={lang} t={t} filters={kind === 'all' ? undefined : ['category', 'collection', 'author', 'availability']} />
+  <Listing cards={cards} lang={lang} t={t} filters={kind === 'all' ? undefined : kind === 'print' ? ['category', 'availability', 'cover', 'collection', 'author'] : ['category', 'availability', 'collection', 'author']} />
 </Site>

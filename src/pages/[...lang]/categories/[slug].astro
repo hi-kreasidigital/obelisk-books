@@ -23,7 +23,7 @@ const title = t('category.title', { category: tr.name });
     <h1>{title}</h1>
     {paragraphs(tr.intro).map((p) => <p>{p}</p>)}
   </div>
-  <Listing cards={cards} lang={lang} t={t} filters={['format', 'collection', 'author', 'availability']} />
+  <Listing cards={cards} lang={lang} t={t} filters={['format', 'availability', 'cover', 'collection', 'author']} />
   {posts.length > 0 && (
     <section class="alt" aria-labelledby="h-art">
       <div class="wrap section">

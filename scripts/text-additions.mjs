@@ -48,4 +48,8 @@ export const KEYS = [
   ['legal.pending', 'This text is being finalised and will be published here soon.', 'Shown until the legal text is entered (Phase 7)'],
   ['footer.newsletter', 'Newsletter', 'Footer link to the newsletter form'],
   ['state.coming_soon', 'This part of the store opens soon.', 'Temporary note on cart, checkout and account pages until Phases 4–5'],
+  // v1.5 (8 Dec 2026): shop card + filter revisions
+  ['filter.cover', 'Book cover', 'Filter group: paperback / hardcover'],
+  ['filter.reset', 'Reset', 'Small link next to each filter group heading'],
+  ['product.pages_count', '{count} pages', 'Shop cards: number of pages'],
 ];

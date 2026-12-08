@@ -1,0 +1,71 @@
+---
+// Listing card (shop, books, ebooks, topic pages): cover panel, author chip, title, specs (format · size · pages),
+// print-format switch (paperback / hardcover), price, availability tag, Honey add-to-cart button and delivery line.
+// Each print format gets its own block; the switch (src/client/listing.ts) shows one block at a time.
+import Img from './Img.astro';
+import Price from './Price.astro';
+import Save from './Save.astro';
+import { date, getSite, productionDays, type Card, type T } from '../../lib/site/site';
+interface Props { c: Card; lang: string; t: T; priority?: boolean; hidden?: boolean }
+const { c, lang, t, priority = false, hidden = false } = Astro.props;
+const s = await getSite();
+const days = productionDays(s);
+const set = c.type === 'bundle' ? s.format.get(c.formatId) : null;
+const opts = c.options.length ? c.options : [c];
+const print = (x: Card) => x.type === 'paperback' || x.type === 'hardcover';
+const covers = c.type === 'bundle' ? [] : opts.filter(print).map((x) => x.type);
+const specs = (x: Card) => [
+  x.type === 'ebook' ? t('format.ebook_detail') : x.formatLabel,
+  x.widthMm && x.heightMm ? `${x.widthMm} × ${x.heightMm} mm` : null,
+  x.pages ? t('product.pages_count', { count: x.pages }) : null,
+].filter(Boolean) as string[];
+const delivery = (x: Card) => x.outOfPrint ? null : x.preorder ? t('product.preorder', { date: date(x.preorder, lang) })
+  : x.type === 'ebook' ? t('product.available_ebook') : print(x) ? t('product.available_print', { days }) : null;
+const cartIcon = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
+const plusIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+---
+<article class="pcard" hidden={hidden} data-card data-format={c.type === 'bundle' ? 'set' : c.type === 'ebook' ? 'ebook' : 'print'}
+  data-covers={covers.join(' ')} data-cats={c.categoryIds.join(' ')} data-collection={c.collectionId ?? ''} data-authors={c.authorIds.join(' ')}
+  data-avail={c.preorder ? 'preorder' : c.outOfPrint ? 'oop' : 'available'} data-sale={c.onSale ? '1' : '0'}
+  data-price={c.price.EUR} data-date={c.releaseDate ?? ''} data-title={c.sortTitle}>
+  <a class="pcard-cover" href={c.href} tabindex="-1" aria-hidden="true">
+    <Img media={c.cover} alt="" widths={[170, 240, 340]} sizes="170px" priority={priority} />
+    {c.onSale && <span class="badge badge-orange">{t('product.sale')}</span>}
+    {c.type === 'bundle' && <Save set={set!} lang={lang} t={t} class="badge badge-orange" />}
+  </a>
+  <div class="pcard-body">
+    {c.author && <span class="pcard-author">{c.author}</span>}
+    <a class="pcard-title" href={c.href}>{c.title}</a>
+    {opts.length > 1 && (
+      <div class="pcard-opts" role="group" aria-label={t('filter.cover')}>
+        {opts.map((x, i) => (
+          <button type="button" class="pcard-opt" data-pick={x.formatId} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {x.formatLabel} <Price price={x.price} lang={lang} t={t} approx={false} />
+          </button>
+        ))}
+      </div>
+    )}
+    {opts.map((x, i) => {
+      const cta = x.outOfPrint ? null : x.preorder ? t('btn.preorder') : t('btn.add_to_cart');
+      const d = delivery(x);
+      return (
+        <div class="pcard-opt-block" data-opt={x.formatId} hidden={i > 0}>
+          <p class="pcard-specs">{specs(x).map((v, j) => <>{j > 0 && <span class="sep" aria-hidden="true">|</span>}<span>{v}</span></>)}</p>
+          <div class="pcard-buy">
+            <div class="pcard-price"><Price price={x.price} regular={x.regular} onSale={x.onSale} lowest30={x.lowest30} lang={lang} t={t} big approx={false} /></div>
+            <div class="pcard-row">
+              <span class="avail-tag">{x.outOfPrint ? t('product.out_of_print') : x.preorder ? t('filter.preorder') : t('filter.available')}</span>
+              {cta && (
+                <button type="button" class="btn btn-orange pcard-add" data-add={x.formatId} data-title={x.title} data-label={x.formatLabel}
+                  data-eur={x.price.EUR} data-usd={x.price.USD} data-href={x.href}>
+                  <Fragment set:html={plusIcon} /><Fragment set:html={cartIcon} /><span class="sr-only">{cta}: {x.title}, {x.formatLabel}</span>
+                </button>
+              )}
+            </div>
+            {d && <p class="pcard-delivery">{d}</p>}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</article>

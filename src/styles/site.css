@@ -295,7 +295,7 @@ main { min-height: 50vh; }
 }
 
 /* listing / shop */
-.shop-layout { display: grid; grid-template-columns: 240px 1fr; gap: 40px; padding-bottom: 64px; }
+.shop-layout { display: grid; grid-template-columns: 280px 1fr; gap: 40px; padding-bottom: 64px; }
 @media (max-width: 860px) { .shop-layout { grid-template-columns: 1fr; gap: 16px; } }
 .filters fieldset { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 14px 0; }
 .filters legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
@@ -431,3 +431,40 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .toast[hidden] { display: none; }
 .toast .row { display: flex; gap: 10px; }
 .toast .row .btn { flex: 1; }
+
+/* Listing cards (shop, books, ebooks, topics) — client revision 8 Dec 2026 */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.pcard { display: flex; flex-direction: column; background: #fff; border: 1px solid #D5E9EB; border-radius: 14px; padding: 14px; min-width: 0; }
+.pcard-cover { position: relative; display: flex; align-items: center; justify-content: center; background: var(--teal-tint); border-radius: 10px; padding: 18px; min-height: 276px; }
+.pcard-cover img { height: 240px; width: auto; max-width: 100%; object-fit: contain; border-radius: 2px; box-shadow: 0 6px 16px rgba(0,0,0,.16); }
+.pcard-cover .badge { position: absolute; top: 10px; right: 10px; }
+.pcard-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 4px 2px; flex: 1; }
+.pcard-author { align-self: flex-start; background: var(--teal-tint); color: var(--teal-text); font-size: 14px; font-weight: 600; padding: 3px 12px; border-radius: 999px; }
+.pcard-title { font-family: var(--head); font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--ink); text-decoration: none; }
+.pcard-title:hover { text-decoration: underline; }
+.pcard-specs { display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: 14px; color: var(--muted); margin: 0; }
+.pcard-specs .sep { color: var(--border); }
+.pcard-opts { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.pcard-opt { min-height: 36px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
+.pcard-opt .price { font-weight: 600; }
+.pcard-opt[aria-pressed='true'] { background: var(--teal-tint); border-color: #9CCFD3; color: var(--teal-text); }
+.pcard-opt-block { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.pcard-buy { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.pcard-price .price-big { font-size: 26px; }
+.pcard-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.avail-tag { font-size: 14px; font-weight: 600; color: var(--teal-text); border: 1px solid #9CCFD3; border-radius: 6px; padding: 3px 10px; }
+.pcard-add { min-width: 72px; min-height: 48px; padding: 0 14px; gap: 6px; }
+.pcard-delivery { margin: 0; font-size: 14px; color: var(--teal-text); }
+@media (max-width: 560px) { .pgrid { grid-template-columns: 1fr; } }
+
+/* Filter panel */
+.filters { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--orange); border-radius: 12px; padding: 18px 20px 8px; }
+.filters fieldset:first-of-type { border-top: 0; }
+.filters .fhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; }
+.filters .fhead legend { float: left; font-family: var(--head); font-size: 20px; font-weight: 500; }
+.filters .freset { background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--teal-text); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+.fchips { display: flex; flex-wrap: wrap; gap: 8px; clear: both; }
+.filters label.fchip { display: inline-flex; min-height: 36px; padding: 0 12px; background: var(--teal-tint); color: var(--teal-text); font-weight: 600; border-radius: 6px; border: 1px solid transparent; }
+.filters label.fchip:has(input:checked) { background: var(--teal); color: #fff; }
+.filters label.fchip:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+.filters .fmore { background: none; border: 0; padding: 8px 0; min-height: 40px; color: var(--teal-text); font: inherit; cursor: pointer; }
