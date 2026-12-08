@@ -21,8 +21,7 @@ const specs = (x: Card) => [
 ].filter(Boolean) as string[];
 const delivery = (x: Card) => x.outOfPrint ? null : x.preorder ? t('product.preorder', { date: date(x.preorder, lang) })
   : x.type === 'ebook' ? t('product.available_ebook') : print(x) ? t('product.available_print', { days }) : null;
-const cartIcon = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
-const plusIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const cartIcon = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
 ---
 <article class="pcard" hidden={hidden} data-card data-format={c.type === 'bundle' ? 'set' : c.type === 'ebook' ? 'ebook' : 'print'}
   data-covers={covers.join(' ')} data-cats={c.categoryIds.join(' ')} data-collection={c.collectionId ?? ''} data-authors={c.authorIds.join(' ')}
@@ -52,16 +51,16 @@ const plusIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24
         <div class="pcard-opt-block" data-opt={x.formatId} hidden={i > 0}>
           <p class="pcard-specs">{specs(x).map((v, j) => <>{j > 0 && <span class="sep" aria-hidden="true">|</span>}<span>{v}</span></>)}</p>
           <div class="pcard-buy">
-            <div class="pcard-price"><Price price={x.price} regular={x.regular} onSale={x.onSale} lowest30={x.lowest30} lang={lang} t={t} big approx={false} /></div>
             <div class="pcard-row">
+              <div class="pcard-price"><Price price={x.price} regular={x.regular} onSale={x.onSale} lowest30={x.lowest30} lang={lang} t={t} big approx={false} /></div>
               <span class="avail-tag">{x.outOfPrint ? t('product.out_of_print') : x.preorder ? t('filter.preorder') : t('filter.available')}</span>
-              {cta && (
-                <button type="button" class="btn btn-orange pcard-add" data-add={x.formatId} data-title={x.title} data-label={x.formatLabel}
-                  data-eur={x.price.EUR} data-usd={x.price.USD} data-href={x.href}>
-                  <Fragment set:html={plusIcon} /><Fragment set:html={cartIcon} /><span class="sr-only">{cta}: {x.title}, {x.formatLabel}</span>
-                </button>
-              )}
             </div>
+            {cta && (
+              <button type="button" class="btn btn-orange btn-block pcard-add" data-add={x.formatId} data-title={x.title} data-label={x.formatLabel}
+                data-eur={x.price.EUR} data-usd={x.price.USD} data-href={x.href}>
+                <Fragment set:html={cartIcon} />{cta}<span class="sr-only">: {x.title}, {x.formatLabel}</span>
+              </button>
+            )}
             {d && <p class="pcard-delivery">{d}</p>}
           </div>
         </div>

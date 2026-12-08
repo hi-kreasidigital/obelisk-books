@@ -450,10 +450,11 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .pcard-opt[aria-pressed='true'] { background: var(--teal-tint); border-color: #9CCFD3; color: var(--teal-text); }
 .pcard-opt-block { display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .pcard-buy { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-.pcard-price .price-big { font-size: 26px; }
+.pcard-price .price-big { font-size: 26px; color: #2E7D32; }
+.pcard-price .price-big s { color: var(--muted); font-size: 16px; }
 .pcard-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .avail-tag { font-size: 14px; font-weight: 600; color: var(--teal-text); border: 1px solid #9CCFD3; border-radius: 6px; padding: 3px 10px; }
-.pcard-add { min-width: 72px; min-height: 48px; padding: 0 14px; gap: 6px; }
+.pcard-add { min-height: 48px; gap: 8px; }
 .pcard-delivery { margin: 0; font-size: 14px; color: var(--teal-text); }
 @media (max-width: 560px) { .pgrid { grid-template-columns: 1fr; } }
 
@@ -468,3 +469,10 @@ dialog.reader .end { padding: 48px 24px; text-align: center; display: flex; flex
 .filters label.fchip:has(input:checked) { background: var(--teal); color: #fff; }
 .filters label.fchip:has(input:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 .filters .fmore { background: none; border: 0; padding: 8px 0; min-height: 40px; color: var(--teal-text); font: inherit; cursor: pointer; }
+.pcard-price { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pcard-price .price-big s { margin-left: 8px; font-weight: 400; }
+.pcard-price .lowest { font-size: 12px; color: var(--muted); }
+.pcard-row .avail-tag { flex-shrink: 0; white-space: nowrap; }
+.pcard-row { align-items: flex-start; }
+.pcard-price .price-big { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.pcard-price .price-big s { margin-left: 0; }

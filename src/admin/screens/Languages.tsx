@@ -35,7 +35,7 @@ export function Languages() {
             return (
               <tr key={r.code} className={r.enabled ? '' : 'opacity-70'}>
                 <td><b>{lang.name_en}</b> <span className="text-muted">· {lang.native_name}</span>{lang.notes && <p className="text-xs text-muted">{lang.notes}</p>}</td>
-                <td><code>/{lang.url_prefix}{lang.url_prefix ? '/' : ''}</code></td>
+                <td><code>/{lang.url_prefix}</code></td>
                 <td>
                   <label className="inline-flex items-center gap-2">
                     <input type="checkbox" checked={r.enabled} disabled={!can.owner || r.code === 'en'} onChange={(e) => toggle(r.code, e.target.checked)} />
