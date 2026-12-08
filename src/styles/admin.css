@@ -20,6 +20,7 @@ html, body { @apply bg-surface text-ink; font-size: 15px; }
 
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-3 min-h-9 text-sm font-semibold border disabled:opacity-50 disabled:cursor-not-allowed border-line bg-white hover:bg-surface; }
 @utility btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-md px-3 min-h-9 text-sm font-semibold border disabled:opacity-50 disabled:cursor-not-allowed border-teal bg-teal text-white hover:bg-[#006A71]; }
+@utility btn-orange { @apply inline-flex items-center justify-center gap-2 rounded-md px-3 min-h-9 text-sm font-semibold border border-orange bg-orange text-[#1C1C1C] hover:bg-[#C4870F] hover:border-[#C4870F]; }
 @utility btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-md px-3 min-h-9 text-sm font-semibold border disabled:opacity-50 disabled:cursor-not-allowed border-red-200 bg-white text-red-700 hover:bg-red-50; }
 @utility btn-sm { @apply min-h-7 px-2 text-xs; }
 

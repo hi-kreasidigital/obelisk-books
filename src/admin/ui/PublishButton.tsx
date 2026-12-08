@@ -1,3 +1,4 @@
+// "Live site" opens the published website (same address as the dashboard, outside /admin) in a new tab.
 // "Publish site": starts the build through the Edge Function publish-site and shows the latest build status.
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
@@ -41,6 +42,7 @@ export function PublishButton() {
           {run.github_run_url ? <a className="underline" href={run.github_run_url} target="_blank" rel="noopener">{LABEL[run.status]}</a> : LABEL[run.status]} · {when}
         </span>
       )}
+      <a className="btn-orange" href="/" target="_blank" rel="noopener" title="Open the latest published website in a new tab">Live site</a>
       <button className="btn-primary" onClick={publish} disabled={busy || !!active}>{active ? 'Publishing…' : 'Publish site'}</button>
     </div>
   );
