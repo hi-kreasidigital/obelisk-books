@@ -14,11 +14,12 @@ const set = c.type === 'bundle' ? s.format.get(c.formatId) : null;
 const opts = c.options.length ? c.options : [c];
 const print = (x: Card) => x.type === 'paperback' || x.type === 'hardcover';
 const covers = c.type === 'bundle' ? [] : opts.filter(print).map((x) => x.type);
+// Two fixed lines: "format | pages", then the size (print only), so every card's details have the same shape.
 const specs = (x: Card) => [
   x.type === 'ebook' ? t('format.ebook_detail') : x.formatLabel,
-  x.widthMm && x.heightMm ? `${x.widthMm} × ${x.heightMm}${x.thicknessMm ? ` × ${x.thicknessMm}` : ''} mm` : null,
   x.pages ? t('product.pages_count', { count: x.pages }) : null,
 ].filter(Boolean) as string[];
+const size = (x: Card) => x.widthMm && x.heightMm ? `${x.widthMm} × ${x.heightMm}${x.thicknessMm ? ` × ${x.thicknessMm}` : ''} mm` : null;
 const delivery = (x: Card) => x.outOfPrint ? null : x.preorder ? t('product.preorder', { date: date(x.preorder, lang) })
   : x.type === 'ebook' ? t('product.available_ebook') : print(x) ? t('product.available_print', { days }) : null;
 const cartIcon = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
@@ -49,7 +50,7 @@ const cartIcon = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24
       const d = delivery(x);
       return (
         <div class="pcard-opt-block" data-opt={x.formatId} hidden={i > 0}>
-          <p class="pcard-specs">{specs(x).map((v, j) => <>{j > 0 && <span class="sep" aria-hidden="true">|</span>}<span>{v}</span></>)}</p>
+          <p class="pcard-specs"><span class="l">{specs(x).map((v, j) => <>{j > 0 && <span class="sep" aria-hidden="true">|</span>}<span>{v}</span></>)}</span>{size(x) && <span class="l">{size(x)}</span>}</p>
           <div class="pcard-buy">
             <div class="pcard-row">
               <div class="pcard-price"><Price price={x.price} regular={x.regular} onSale={x.onSale} lowest30={x.lowest30} lang={lang} t={t} big approx={false} /></div>
