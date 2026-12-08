@@ -4,7 +4,7 @@
 - Database changes: add a numbered file in `supabase/migrations/` AND apply it to project `dguapjsdwtyjxfcuukgs`; then regenerate `src/lib/database.types.ts`.
 - Roles: owner (everything), editor (catalog, content, translations, orders), fulfilment (orders only). RLS on every table. Use `private.is_staff()`, `private.is_editor()`, `private.is_fulfilment()`, `private.has_role(...)` in policies.
 - Website text keys: never rename or delete keys without updating the Word source (`docs/`) and the `text_keys` table together. Keep the client's wording ("series" stays where it means book series; "Collections" is the menu name).
-- Brand: teal `#007A82` buttons / `#006E75` text, orange `#D89616` fills with dark text only, Oswald + Source Sans 3.
+- Brand: teal `#007A82` buttons / `#006E75` text, orange `#D89616` fills with white text (client decision 8 Dec 2026), Oswald + Source Sans 3.
 - Public site (Phase 3): pages in `src/pages/[...lang]/`, data from `src/lib/site/load.ts` (build time, publishable key). Never fall back to English text on a non-English page — a language is only built when its website text is complete.
 - Test locally without network: `npm run fixture`, `npm run fixture:serve &`, `npm run build:fixture`, `npx wrangler dev`. Lighthouse target: ≥ 90 mobile on every template (check with `PUBLIC_SITE_INDEXING=true`).
 - Keep `noindex` + robots block until Launch (repository variable `SITE_INDEXING`). Canonicals always point to `https://www.obeliskbooks.com/…`.
