@@ -50,6 +50,7 @@ export interface Format {
   pages: number | null;
   widthMm: number | null;
   heightMm: number | null;
+  thicknessMm: number | null;
   weightG: number | null;
   members: string[];            // bundle: member format ids in reading order
   preview: { url: string; width: number | null; height: number | null }[];

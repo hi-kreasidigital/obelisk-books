@@ -127,7 +127,7 @@ export function buildSiteData(raw: Raw, source: SiteData['source']): SiteData {
       onSale: active, saleEndsAt: active ? f.sale_ends_at : null,
       lowest30: active ? raw.lowest30[f.id] ?? {} : {},
       availability: f.availability, releaseDate: f.release_date, pages: f.pages,
-      widthMm: f.width_mm != null ? Number(f.width_mm) : null, heightMm: f.height_mm != null ? Number(f.height_mm) : null, weightG: f.weight_g,
+      widthMm: f.width_mm != null ? Number(f.width_mm) : null, heightMm: f.height_mm != null ? Number(f.height_mm) : null, thicknessMm: f.thickness_mm != null ? Number(f.thickness_mm) : null, weightG: f.weight_g,
       members: (members.get(f.id) ?? []).map((m) => m.member_format_id),
       preview: (previews.get(f.id) ?? []).map((p) => ({ url: url('previews', p.path), width: p.width, height: p.height })),
     };

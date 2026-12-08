@@ -50,7 +50,7 @@ const specs = (f: Format) => [
   [t('product.detail.isbn'), f.isbn], [t('filter.format'), f.type === 'ebook' ? t('format.ebook_detail') : fmtLabel(f)],
   [t('product.detail.pages'), f.pages], [t('product.detail.published'), date(f.releaseDate, L)], [t('product.detail.publisher'), b.publisher],
   [t('product.detail.language'), languageName(b.textLanguage, L)],
-  [t('product.detail.dimensions'), f.widthMm && f.heightMm ? `${f.widthMm} × ${f.heightMm} mm` : null], [t('product.detail.weight'), f.weightG ? `${f.weightG} g` : null],
+  [t('product.detail.dimensions'), f.widthMm && f.heightMm ? `${f.widthMm} × ${f.heightMm}${f.thicknessMm ? ` × ${f.thicknessMm}` : ''} mm` : null], [t('product.detail.weight'), f.weightG ? `${f.weightG} g` : null],
   [t('product.detail.file_formats'), f.type === 'ebook' ? 'EPUB, PDF' : null],
   [t('product.detail.collection'), colTr ? `${colTr.name}${b.position ? ` · ${t('collection.book_number', { number: b.position })}` : ''}` : null],
 ].filter(([, v]) => v != null && v !== '');

@@ -1239,6 +1239,7 @@ export type Database = {
           sale_starts_at: string | null
           sort: number
           stripe_tax_code: string | null
+          thickness_mm: number | null
           type: Database["public"]["Enums"]["format_type"]
           updated_at: string
           updated_by: string | null
@@ -1271,6 +1272,7 @@ export type Database = {
           sale_starts_at?: string | null
           sort?: number
           stripe_tax_code?: string | null
+          thickness_mm?: number | null
           type: Database["public"]["Enums"]["format_type"]
           updated_at?: string
           updated_by?: string | null
@@ -1303,6 +1305,7 @@ export type Database = {
           sale_starts_at?: string | null
           sort?: number
           stripe_tax_code?: string | null
+          thickness_mm?: number | null
           type?: Database["public"]["Enums"]["format_type"]
           updated_at?: string
           updated_by?: string | null

@@ -16,7 +16,7 @@ const print = (x: Card) => x.type === 'paperback' || x.type === 'hardcover';
 const covers = c.type === 'bundle' ? [] : opts.filter(print).map((x) => x.type);
 const specs = (x: Card) => [
   x.type === 'ebook' ? t('format.ebook_detail') : x.formatLabel,
-  x.widthMm && x.heightMm ? `${x.widthMm} × ${x.heightMm} mm` : null,
+  x.widthMm && x.heightMm ? `${x.widthMm} × ${x.heightMm}${x.thicknessMm ? ` × ${x.thicknessMm}` : ''} mm` : null,
   x.pages ? t('product.pages_count', { count: x.pages }) : null,
 ].filter(Boolean) as string[];
 const delivery = (x: Card) => x.outOfPrint ? null : x.preorder ? t('product.preorder', { date: date(x.preorder, lang) })

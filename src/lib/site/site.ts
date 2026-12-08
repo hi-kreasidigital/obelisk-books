@@ -119,7 +119,7 @@ export interface Card {
   type: Format['type']; formatLabel: string; price: Format['price']; regular: Format['regular']; onSale: boolean;
   lowest30: Format['lowest30']; preorder: string | null; outOfPrint: boolean; save: number | null;
   categoryIds: string[]; collectionId: string | null; authorIds: string[]; releaseDate: string | null; sortTitle: string;
-  pages: number | null; widthMm: number | null; heightMm: number | null;
+  pages: number | null; widthMm: number | null; heightMm: number | null; thicknessMm: number | null;
   /** Print cards: every print format of the book (cheapest first), for the format switch on shop cards. */
   options: Card[];
 }
@@ -136,7 +136,7 @@ export function card(s: Site, lang: Lang, f: Format, t: T): Card | null {
       price: f.price, regular: f.regular, onSale: false, lowest30: {}, preorder: null, outOfPrint: false, save: setSavings(s, f, 'EUR').save || null,
       categoryIds: [...new Set(books.flatMap((b) => b.categoryIds))], collectionId: f.collectionId, authorIds: authors,
       releaseDate: books.map((b) => b.formats.find((x) => x.type === f.bundleOf)?.releaseDate ?? '').sort().at(-1) || null,
-      sortTitle: c.tr[lang.code].name, pages: null, widthMm: null, heightMm: null, options: [],
+      sortTitle: c.tr[lang.code].name, pages: null, widthMm: null, heightMm: null, thicknessMm: null, options: [],
     };
   }
   const b = s.bookOfFormat(f)!;
@@ -147,7 +147,7 @@ export function card(s: Site, lang: Lang, f: Format, t: T): Card | null {
     price: f.price, regular: f.regular, onSale: f.onSale, lowest30: f.lowest30,
     preorder: f.availability === 'preorder' ? f.releaseDate : null, outOfPrint: f.availability === 'out_of_print', save: null,
     categoryIds: b.categoryIds, collectionId: b.collectionId, authorIds: b.authors, releaseDate: f.releaseDate, sortTitle: tr.title,
-    pages: f.pages, widthMm: f.widthMm, heightMm: f.heightMm, options: [],
+    pages: f.pages, widthMm: f.widthMm, heightMm: f.heightMm, thicknessMm: f.thicknessMm, options: [],
   };
 }
 

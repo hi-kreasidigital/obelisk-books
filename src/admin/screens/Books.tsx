@@ -292,10 +292,11 @@ function FormatCard({ format, coverUrl, onChange }: { format: Format; coverUrl: 
           <input className="input" type="date" value={f.release_date ?? ''} disabled={!can.edit} onChange={(e) => set({ release_date: e.target.value || null })} /></Field>
         <Field label="Pages"><input className="input" type="number" min={1} value={f.pages ?? ''} disabled={!can.edit} onChange={(e) => set({ pages: e.target.value ? Number(e.target.value) : null })} /></Field>
         {print && <>
-          <Field label="Width × height (mm)">
+          <Field label="Width × height × thickness (mm)">
             <div className="flex gap-1">
               <input className="input" type="number" aria-label="Width in mm" value={f.width_mm ?? ''} disabled={!can.edit} onChange={(e) => set({ width_mm: e.target.value ? Number(e.target.value) : null })} />
               <input className="input" type="number" aria-label="Height in mm" value={f.height_mm ?? ''} disabled={!can.edit} onChange={(e) => set({ height_mm: e.target.value ? Number(e.target.value) : null })} />
+              <input className="input" type="number" aria-label="Thickness in mm" value={f.thickness_mm ?? ''} disabled={!can.edit} onChange={(e) => set({ thickness_mm: e.target.value ? Number(e.target.value) : null })} />
             </div>
           </Field>
           <Field label="Weight (g)"><input className="input" type="number" value={f.weight_g ?? ''} disabled={!can.edit} onChange={(e) => set({ weight_g: e.target.value ? Number(e.target.value) : null })} /></Field>
